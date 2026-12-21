@@ -1,0 +1,30 @@
+:root{--verde:#173D32;--verde2:#22503F;--dende:#EFAE35;--dende-claro:#FBEACB;--mint:#BDE6C6;--violeta:#5B43D6;--marfim:#F9F7F1;--linha:#ECE7DB;--suave:#47594F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--marfim);color:var(--verde);font:17px/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 16px}
+a{color:var(--violeta)}
+.topo,.rodape,main{max-width:760px;margin:0 auto}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;flex-wrap:wrap}
+.topo img{height:44px;width:auto;display:block}
+.topo nav{display:flex;gap:18px;flex-wrap:wrap}
+.topo nav a{color:var(--verde);text-decoration:none;font-weight:500}
+.topo nav a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:Fredoka,"DM Sans",system-ui,sans-serif;font-weight:600;line-height:1.2;color:var(--verde)}
+h1{font-size:clamp(30px,6vw,44px);margin:24px 0 8px}
+h2{font-size:24px;margin:36px 0 8px}
+h3{font-size:19px;margin:24px 0 6px}
+.tabela{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{background:var(--dende-claro)}
+mark{background:var(--dende-claro);color:var(--verde);border-radius:4px;padding:0 3px}
+.heroi{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:24px 0 8px}
+.heroi img{width:100%;height:auto}
+.heroi p.slogan{font-family:Fredoka,"DM Sans",sans-serif;font-size:22px;color:var(--verde2);margin:0 0 16px}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:26px;padding:20px}
+.cartao h3{margin-top:0}
+.cartao p{margin:0;color:var(--suave);font-size:15px}
+.selo{display:inline-block;background:var(--mint);color:var(--verde);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.rodape{border-top:1px solid var(--linha);margin-top:48px;padding:20px 0 32px;font-size:14px;color:var(--suave);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rodape a{color:var(--suave)}
+@media (max-width:640px){.heroi{grid-template-columns:1fr}.heroi img{max-width:260px;margin:0 auto}}
