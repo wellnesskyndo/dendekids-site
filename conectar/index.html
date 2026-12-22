@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar sua IA · Dendê</title>
+<meta name="description" content="Conecte o Claude, o ChatGPT ou outra IA ao Dendê.">
+<link rel="canonical" href="https://dendekids.com.br/conectar/">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Conectar sua IA · Dendê">
+<meta property="og:description" content="Conecte o Claude, o ChatGPT ou outra IA ao Dendê.">
+<meta property="og:image" content="https://dendekids.com.br/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a href="/" aria-label="Dendê, página inicial"><img src="/img/logo.png" alt="Dendê" width="115" height="44"></a>
+  <nav><a href="/suporte/">Suporte</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a></nav>
+</header>
+<main>
+
+<h1>Conectar sua IA</h1>
+<p>Sua IA monta o dia das crianças com você; você aprova no app Dendê. Leva dois minutos, uma vez só.</p>
+<nav class="ias" aria-label="Escolha a sua IA"><a href="#claude" data-ia="claude">Claude</a><a href="#chatgpt" data-ia="chatgpt">ChatGPT</a><a href="#outra" data-ia="outra">Outra IA</a></nav>
+<section class="guia" id="g-claude" aria-label="Claude"><ol class="passos"><li>Em <a href="https://claude.ai/settings/connectors">claude.ai</a>, abra <strong>Configurações › Conectores</strong> e toque em <strong>Adicionar conector</strong>.</li><li>Dê o nome <strong>Dendê</strong>, cole o endereço abaixo e entre com a sua conta do Dendê.</li><li>Num chat novo, ligue o Dendê em <strong>+ › Conectores</strong>. Ele aparece também no app do Claude no celular.</li></ol></section>
+<section class="guia" id="g-chatgpt" aria-label="ChatGPT"><ol class="passos"><li>Em <a href="https://chatgpt.com">chatgpt.com</a>, abra <strong>Plugins</strong>, toque em <strong>+</strong> e depois em <strong>Add custom MCP server</strong>.</li><li>Dê o nome <strong>Dendê</strong>, cole o endereço abaixo, escolha <strong>OAuth</strong> e entre com a sua conta do Dendê.</li><li>Num chat novo, digite <strong>@</strong> e escolha Dendê.</li></ol></section>
+<section class="guia" id="g-outra" aria-label="Outra IA"><ol class="passos"><li>Abra a parte da sua IA onde se adiciona um conector (servidor MCP).</li><li>Cole o endereço abaixo, escolha <strong>OAuth</strong> e entre com a sua conta do Dendê.</li><li>Peça um dia para as crianças e aprove no app Dendê.</li></ol></section>
+<div class="endereco"><code id="mcp">https://afhchberjgllsdnebknz.supabase.co/functions/v1/mcp</code><button type="button" id="copiar">Copiar</button></div>
+<p class="nota">A IA só vê o resumo da família que você liberar e só <em>propõe</em>: nada chega às crianças sem você aprovar. Para desconectar, abra o app Dendê › Família › Privacidade e dados.</p>
+<script>
+(function(){
+  var ids=["claude","chatgpt","outra"];
+  function mostrar(){var id=(location.hash||'#claude').slice(1);if(ids.indexOf(id)<0)id='claude';
+    ids.forEach(function(i){document.getElementById('g-'+i).classList.toggle('ativa',i===id);document.querySelector('[data-ia="'+i+'"]').setAttribute('aria-current',i===id);});}
+  window.addEventListener('hashchange',mostrar);mostrar();
+  var b=document.getElementById('copiar');
+  b.addEventListener('click',function(){navigator.clipboard.writeText(document.getElementById('mcp').textContent).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar'},2500);});});
+})();
+</script>
+
+</main>
+<footer class="rodape">
+  <span>Dendê · Nascido na Bahia. Feito para o mundo.</span>
+  <span><a href="mailto:contato@dendekids.com.br">contato@dendekids.com.br</a></span>
+</footer>
+</body>
+</html>
